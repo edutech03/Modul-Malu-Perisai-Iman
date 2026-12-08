@@ -1,0 +1,2339 @@
+<!DOCTYPE html>
+<html lang="ms-Arab" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>ڤلاجرن ٢٤: مالو ڤريساي ايمان — مودول ڤمبلاجرن جاوي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces — Terracotta palette */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+      --surface-paper: #fcf8f2;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders & rules */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --primary-border: #c98a6b;
+      --secondary-border: #c4b29e;
+      --tertiary-border: #b5d6c9;
+      --brass-rule-edge: #d8c3b0;
+      --brass-rule-mid: #b5893e;
+
+      /* Accents */
+      --primary: #b84a24;
+      --on-primary: #ffffff;
+      --primary-hover: #9c3c1b;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --tertiary: #1d6356;
+      --on-tertiary: #ffffff;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --on-error: #ffffff;
+      --error-container: #fae8e8;
+      --on-error-container: #7a1818;
+
+      /* Semantic & focus */
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --warning-container: #f7efe0;
+      --focus: #b84a24;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Fonts — Jawi/Arabic first, Terracotta fallbacks */
+      --font-headline: 'Amiri', 'Noto Naskh Arabic', 'Cormorant Garamond', serif;
+      --font-body: 'Noto Naskh Arabic', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Noto Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.07);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, var(--brass-rule-edge), var(--brass-rule-mid), var(--brass-rule-edge));
+
+      /* Narrative Type Scale — stepped for generous Jawi legibility */
+      --display-size: clamp(2.35rem, 1.5rem + 3.2vw, 3.75rem);
+      --headline-size: clamp(1.65rem, 1.25rem + 1.4vw, 2.35rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --label-size: clamp(0.8125rem, 0.78rem + 0.15vw, 0.9375rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    html.text-large {
+      --body-size: clamp(1.2rem, 1.12rem + 0.35vw, 1.375rem);
+      --subhead-size: clamp(1.35rem, 1.18rem + 0.6vw, 1.65rem);
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.85;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1100px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography — strictly zero letter-spacing for Jawi ligature integrity */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    p {
+      margin: 0;
+      max-width: 68ch;
+    }
+
+    .hero-block {
+      padding-block: var(--space-xl) var(--space-lg);
+      text-align: center;
+      display: grid;
+      gap: var(--space-md);
+      justify-items: center;
+    }
+
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.3;
+      color: var(--on-surface);
+    }
+    .title em {
+      font-style: normal;
+      color: var(--primary);
+      border-bottom: 3px solid var(--primary-border);
+      padding-inline: var(--space-xs);
+    }
+
+    .hero-lede {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+      line-height: 1.75;
+    }
+
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      width: 100%;
+      max-width: 720px;
+      margin-block: var(--space-sm);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Badges & Pills */
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--tertiary-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .badge-terracotta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--primary-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .badge-error {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border: 1px solid var(--error);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    /* Toolbar & Navigation */
+    .utility-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      width: 100%;
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 280px;
+      text-align: right;
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm);
+      width: 100%;
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-paper);
+      border: 1px solid var(--secondary-border);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+      transform: translateY(-2px);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 1px solid transparent;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--on-surface);
+      border-color: var(--secondary-border);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-low);
+    }
+    .btn-emerald {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .btn-emerald:hover {
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+    }
+    .btn[disabled] {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Riad Arch Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-lg);
+      width: 100%;
+    }
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+      width: 100%;
+    }
+
+    .arch-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-lg) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+      transition: box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .arch-card:hover {
+      box-shadow: var(--soft-shadow-raised);
+      transform: translateY(-2px);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+    }
+    .arch-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+    .arch-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.4;
+    }
+    .arch-caption {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.7;
+    }
+    .arch-accent {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+    }
+
+    /* Section Containers */
+    .lesson-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-block: var(--space-xl);
+      border-top: var(--warm-hairline);
+    }
+    .lesson-section.is-tinted {
+      background: var(--surface-container);
+      padding: var(--space-xl) var(--space-lg);
+      border-radius: var(--rounded-lg);
+      border-top: none;
+    }
+
+    .section-header {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .section-phase {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .section-subtitle {
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      max-width: 65ch;
+    }
+
+    /* Wide Content Panels */
+    .panel {
+      background: var(--surface-paper);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .panel-sand {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .panel-featured {
+      background: var(--primary-container);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Hadith / Quran Quote Box */
+    .dalil-box {
+      background: var(--surface-paper);
+      border-inline-start: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .arabic-script {
+      font-family: 'Amiri', 'Noto Naskh Arabic', serif;
+      font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.85rem);
+      line-height: 2.1;
+      color: var(--on-surface);
+      font-weight: 700;
+    }
+    .dalil-translation {
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      line-height: 1.85;
+    }
+    .dalil-source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 700;
+    }
+
+    /* Subtopic Heading */
+    .subtopic-block {
+      display: grid;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+    }
+    .subtopic-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .subtopic-code {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--tertiary-border);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface-paper);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+    }
+    thead th {
+      background: var(--surface-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      padding: var(--space-md) var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    tbody td {
+      padding: var(--space-md) var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      line-height: 1.8;
+    }
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Interactive Dilemma & Quiz Options */
+    .choice-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .choice-btn {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: right;
+      gap: var(--space-sm);
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .choice-btn:hover {
+      background: var(--primary-container);
+      box-shadow: 0 0 0 1px var(--primary-border);
+    }
+    .choice-btn.is-selected {
+      background: var(--primary-container);
+      box-shadow: 0 0 0 2px var(--primary);
+      font-weight: 600;
+    }
+    .choice-btn.is-correct {
+      background: var(--tertiary-container);
+      box-shadow: 0 0 0 2px var(--tertiary);
+      color: var(--on-tertiary-container);
+      font-weight: 700;
+    }
+    .choice-btn.is-wrong {
+      background: var(--error-container);
+      box-shadow: 0 0 0 2px var(--error);
+      color: var(--on-error-container);
+    }
+
+    .feedback-box {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: var(--body-size);
+      line-height: 1.8;
+      display: none;
+    }
+    .feedback-box.is-visible { display: block; }
+    .feedback-box.is-emerald {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-inline-start: 4px solid var(--tertiary);
+    }
+    .feedback-box.is-terracotta {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-inline-start: 4px solid var(--primary);
+    }
+    .feedback-box.is-error {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-inline-start: 4px solid var(--error);
+    }
+
+    /* Interactive 6.5.5 Shield Simulator */
+    .shield-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .shield-visual {
+      background: var(--surface-paper);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      justify-items: center;
+      gap: var(--space-sm);
+      text-align: center;
+    }
+    .shield-svg {
+      width: 100%;
+      max-width: 240px;
+      height: auto;
+    }
+    .state-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .state-tab {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--secondary-border);
+      background: var(--surface-paper);
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .state-tab.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Inputs & Textareas */
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .jawi-input {
+      width: 100%;
+      min-height: 92px;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.85;
+      resize: vertical;
+      direction: rtl;
+    }
+    .jawi-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-container);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .phrase-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: var(--label-size);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .phrase-chip:hover {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary-border);
+    }
+
+    /* Built-in Virtual Jawi Keyboard */
+    .jawi-kbd-panel {
+      background: var(--surface-paper);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: none;
+      gap: var(--space-sm);
+    }
+    .jawi-kbd-panel.is-open {
+      display: grid;
+    }
+    .jawi-kbd-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .kbd-key {
+      min-width: 44px;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      font-family: 'Noto Naskh Arabic', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .kbd-key:hover {
+      background: var(--primary-container);
+    }
+    .kbd-key.is-special {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding-inline: var(--space-md);
+    }
+
+    /* Timer Widget */
+    .timer-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .timer-display {
+      font-family: var(--font-label);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Checklist */
+    .check-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-paper);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .check-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: var(--space-xs);
+      accent-color: var(--tertiary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* Score Banner */
+    .score-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--tertiary-container);
+      border: 1px solid var(--tertiary-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-tertiary-container);
+    }
+    .score-figure {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+    }
+
+    /* Footer */
+    .module-footer {
+      border-top: var(--warm-hairline);
+      padding-block: var(--space-xl);
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      display: grid;
+      gap: var(--space-sm);
+      justify-items: center;
+    }
+
+    /* Reveal animation */
+    .reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 760px) {
+      .shield-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .lesson-section.is-tinted {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .utility-bar {
+        padding: var(--space-md);
+      }
+      thead th, tbody td {
+        padding: var(--space-sm) var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- HERO & ASSURE ORIENTATION -->
+    <header class="hero-block">
+      <div class="kicker-row">
+        <span class="badge-emerald">بيدڠ اخلاق اسلاميه</span>
+        <span>•</span>
+        <span>ستندرد كاندوڠن <bdi dir="ltr">6.5.1 – 6.5.6</bdi></span>
+        <span>•</span>
+        <span>برڤندوكن موديل اسيور</span>
+      </div>
+
+      <h1 class="title">ڤلاجرن <bdi dir="ltr">24</bdi>: <em>مالو</em> ڤريساي ايمان</h1>
+
+      <p class="hero-lede">
+        مودول ڤمبلاجرن ديجيتل اين ممبيمبيڠ ڤلاجر ممهمي حقيقة صيفت مالو يڠ دتونتوت اوليه شرع، كدودوقنڽ دالم عملن رسول الله ﷺ، سرتا ڤراننڽ سباݢاي ڤريساي يڠ ممليهارا كتيڠݢين ايمان دان مرواه ديري.
+      </p>
+
+      <div class="ornament-rule" aria-hidden="true">◆ ڤندوان ڤمبلاجرن برستروكتور موديل اسيور ◆</div>
+
+      <!-- ASSURE 4-card overview -->
+      <div class="card-grid" aria-label="رڠک مرڠكوڠ موديل اسيور">
+        <article class="arch-card is-featured">
+          <span class="arch-kicker">اناليسيس &amp; اوبجيکتيف</span>
+          <h2 class="arch-title">ساسرن ڤلاجر</h2>
+          <p class="arch-caption">ڤلاجر داڤت مڽاتاكن مقصود مالو، دليل نقلي، چونتوه عملن رسول الله ﷺ دان ممبيذاكن مالو يڠ دتونتوت.</p>
+          <span class="arch-accent">تاهڤ كفهمن اساس</span>
+        </article>
+        <article class="arch-card">
+          <span class="arch-kicker">ڤيليهن &amp; ڤڠݢوناءن باهن</span>
+          <h2 class="arch-title">سيت ايندوكسي &amp; لڠكه ١</h2>
+          <p class="arch-caption">ڤڠنلن برساسكن ديليما كهيدوڤن سهارين دأيكوتي ڤنراڠن تراتور سوبتوڤيك <bdi dir="ltr">6.5.1 – 6.5.6</bdi>.</p>
+          <span class="arch-accent">ڤمبنتوقن كونسڤ</span>
+        </article>
+        <article class="arch-card">
+          <span class="arch-kicker">ڤڠليبتن اكتيف ڤلاجر</span>
+          <h2 class="arch-title">لڠكه ٢: اكتيۏيتي</h2>
+          <p class="arch-caption">چاتتن چونتوه كهيدوڤن ڤلاجر دان اكتيۏيتي فيكير – ڤاسڠ – كوڠسي دڠن ڤمبيلاڠ ماس.</p>
+          <span class="arch-accent">ڤمبلاجرن كولاوبوراتيف</span>
+        </article>
+        <article class="arch-card">
+          <span class="arch-kicker">ڤنيلاين &amp; سيمق سمولا</span>
+          <h2 class="arch-title">لڠكه ٣ &amp; ڤنوتوڤ</h2>
+          <p class="arch-caption">اوجين كفهمن اينتراكتيف، كلاسيفيكاسي سيتواسي، سناراي سيمق ديري دان ريفليكسي.</p>
+          <span class="arch-accent">ڤڠوكوهن دان عملن</span>
+        </article>
+      </div>
+
+      <!-- Progress & Accessibility Utility Bar -->
+      <div class="utility-bar">
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span>تاهڤ كماجوان ڤمبلاجرن اندا</span>
+            <span id="progress-label"><bdi dir="ltr">0%</bdi> سلساي</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-role">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="font-toggle-btn" onclick="toggleTextSize()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
+          <span>بسرکن توليسن جاوي</span>
+        </button>
+      </div>
+
+      <!-- Direct Navigation Links -->
+      <nav class="nav-pills" aria-label="ڤاوتن بهاݢين اوتام مودول">
+        <a class="nav-pill" href="#set-induksi">١. سيت ايندوكسي</a>
+        <a class="nav-pill" href="#langkah-1">٢. لڠكه ١: ڤڠاجرن</a>
+        <a class="nav-pill" href="#langkah-2">٣. لڠكه ٢: اكتيۏيتي</a>
+        <a class="nav-pill" href="#langkah-3">٤. لڠكه ٣: لاتيهن</a>
+        <a class="nav-pill" href="#penutup">٥. ڤنوتوڤ &amp; ريفليكسي</a>
+      </nav>
+    </header>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 1: SET INDUKSI -->
+    <!-- ============================================================ -->
+    <section id="set-induksi" class="lesson-section">
+      <div class="section-header">
+        <span class="section-phase">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          <span>بهاݢين ١ • سيت ايندوكسي</span>
+        </span>
+        <h2 class="section-title">اوجين هاتي: اداكه سموا راس مالو ايت سام؟</h2>
+        <p class="section-subtitle">
+          سبلوم ممولاكن ڤمبلاجرن، باچ دوا سيتواسي د باوه دان ڤيليه تيندقن يڠ ڤاليڠ تڤت منوروت ڤنداڠن اندا.
+        </p>
+      </div>
+
+      <div class="card-grid-2">
+        <!-- Scenario A -->
+        <article class="panel" id="induksi-card-a">
+          <div class="kicker-row" style="justify-content: flex-start;">
+            <span class="badge-terracotta">سيتواسي أ</span>
+            <span>د دالم بيليق ڤڤريقساءن</span>
+          </div>
+          <p>
+            راكن د سبله اندا مڠاجق اونتوق منيرو جواڤن درڤد نوتا كچيل كران ݢورو سدڠ برڤاليڠ ك اره لاءين. اڤاكه تيندقن اندا؟
+          </p>
+          <div class="choice-row">
+            <button type="button" class="choice-btn" id="induksi-a-1" onclick="chooseInduksi('a', 1)">
+              <span>منولق دڠن بيجق كران مالو كڤد الله يڠ مها مليهت، والاوڤون ݢورو تيدق مڽداري.</span>
+            </button>
+            <button type="button" class="choice-btn" id="induksi-a-2" onclick="chooseInduksi('a', 2)">
+              <span>منوروتي اجقن راكن كران مالو دأڠݢڤ ڤناكت اتاو تيدق ستياكاوان.</span>
+            </button>
+          </div>
+          <div class="feedback-box" id="induksi-fb-a" aria-live="polite"></div>
+        </article>
+
+        <!-- Scenario B -->
+        <article class="panel" id="induksi-card-b">
+          <div class="kicker-row" style="justify-content: flex-start;">
+            <span class="badge-emerald">سيتواسي ب</span>
+            <span>كتيك سيسي ڤڠاجرن د كلس</span>
+          </div>
+          <p>
+            اندا تيدق ممهمي ساتو كونسيڤ ڤنتيڠ يڠ دأجر اوليه ݢورو، تتاڤي اندا برساڠك راكن-راكن اكن منرتاواكن اندا جك مڠڠكت تاڠن. اڤاكه تيندقن اندا؟
+          </p>
+          <div class="choice-row">
+            <button type="button" class="choice-btn" id="induksi-b-1" onclick="chooseInduksi('b', 1)">
+              <span>برديم ديري سهاج كران براس مالو برتاڽ د هادڤن كلس.</span>
+            </button>
+            <button type="button" class="choice-btn" id="induksi-b-2" onclick="chooseInduksi('b', 2)">
+              <span>مڠيكيس راس سݢن يڠ تيدق برتمڤت دان برتاڽ دڠن ادب دمي منچاري علمو.</span>
+            </button>
+          </div>
+          <div class="feedback-box" id="induksi-fb-b" aria-live="polite"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 2: LANGKAH 1 (PENGAJARAN 6.5.1 - 6.5.6) -->
+    <!-- ============================================================ -->
+    <section id="langkah-1" class="lesson-section is-tinted">
+      <div class="section-header">
+        <span class="section-phase">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <span>بهاݢين ٢ • لڠكه ١: ڤڠاجرن تراتور</span>
+        </span>
+        <h2 class="section-title">مندالمي كونسيڤ مالو ڤريساي ايمان</h2>
+        <p class="section-subtitle">
+          تروكاءي انم سوبتوڤيك اوتام (<bdi dir="ltr">6.5.1</bdi> هيڠݢ <bdi dir="ltr">6.5.6</bdi>) اونتوق ممبنتوق كفهمن يڠ مڽلوروه دان تڤت.
+        </p>
+      </div>
+
+      <!-- 6.5.1 Maksud Malu -->
+      <div class="subtopic-block" id="topik-651">
+        <h3 class="subtopic-heading">
+          <span class="subtopic-code"><bdi dir="ltr">6.5.1</bdi></span>
+          <span>مقصود صيفت مالو</span>
+        </h3>
+        <div class="card-grid-2">
+          <article class="arch-card" style="text-align: right;">
+            <span class="arch-kicker">ڤڠرتين دري سݢي بهاس</span>
+            <h4 class="arch-title">كمبالي كڤد ڤراساءن فطره</h4>
+            <p class="arch-caption" style="color: var(--on-surface); font-size: var(--body-size);">
+              براصل درڤد ڤركاتاءن عرب <strong>«الْحَيَاءُ»</strong> يڠ برمقصود كمبالي كڤد ڤراساءن فطره دان راس سݢن اتاو مناهن ديري درڤد ملاكوكن سسواتو يڠ بوروق.
+            </p>
+          </article>
+          <article class="arch-card is-featured" style="text-align: right;">
+            <span class="arch-kicker">ڤڠرتين دري سݢي اصطلاح</span>
+            <h4 class="arch-title">براس عيب ملاكوكن ڤركارا كجي</h4>
+            <p class="arch-caption" style="color: var(--on-surface); font-size: var(--body-size);">
+              براس عيب اتاو ڤراساءن تيدق سليسا اونتوق ملاكوكن سسواتو يڠ كجي كران تاكوت اكن كموركاءن الله سبحانه وتعالى دان چلاءن ماءنسي، سرتا منجاݢ مرواه ديري.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <!-- 6.5.2 Dalil Naqli -->
+      <div class="subtopic-block" id="topik-652">
+        <h3 class="subtopic-heading">
+          <span class="subtopic-code"><bdi dir="ltr">6.5.2</bdi></span>
+          <span>دليل نقلي تنتڠ صيفت مالو</span>
+        </h3>
+        <div class="dalil-box">
+          <span class="badge-terracotta" style="width: fit-content;">دليل حديث صحيح — مالو سبهاݢين درڤد ايمان</span>
+          <p class="arabic-script" lang="ar" dir="rtl">
+            عَنْ أَبِي هُرَيْرَةَ رَضِيَ اللَّهُ عَنْهُ قَالَ: قَالَ رَسُولُ اللَّهِ ﷺ: «الْإِيمَانُ بِضْعٌ وَسَبْعُونَ أَوْ بِضْعٌ وَسِتُّونَ شُعْبَةً، فَأَفْضَلُهَا قَوْلُ لَا إِلَٰهَ إِلَّا اللَّهُ، وَأَدْنَاهَا إِمَاطَةُ الْأَذَى عَنِ الطَّرِيقِ، وَالْحَيَاءُ شُعْبَةٌ مِنَ الْإِيمَانِ».
+          </p>
+          <p class="dalil-translation">
+            <strong>مقصودڽ:</strong> درڤد أبو هريرة رضي الله عنه، كاتاڽ رسول الله ﷺ برسبدا: «ايمان ايت ممڤوڽاءي لبيه درڤد توجوه ڤولوه اتاو انم ڤولوه چابڠ. يڠ ڤاليڠ اوتام اياله مڠوچڤ لا إله إلا الله، يڠ ڤاليڠ رنده اياله مڠاليحكن هالڠن دري جالن راي، دان <strong>صيفت مالو اداله سبهاݢين درڤد ايمان</strong>».
+          </p>
+          <span class="dalil-source">(حديث رواية البخاري دان مسلم)</span>
+        </div>
+
+        <div class="panel">
+          <p class="arabic-script" lang="ar" dir="rtl" style="font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);">
+            «الْحَيَاءُ لَا يَأْتِي إِلَّا بِخَيْرٍ»
+          </p>
+          <p class="dalil-translation">
+            <strong>مقصودڽ:</strong> «صيفت مالو ايت تيدق منداتڠكن سسواتو ملينكن كباءيقن». <span class="dalil-source">(رواية البخاري دان مسلم)</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- 6.5.3 Sifat Malu Amalan Rasulullah SAW -->
+      <div class="subtopic-block" id="topik-653">
+        <h3 class="subtopic-heading">
+          <span class="subtopic-code"><bdi dir="ltr">6.5.3</bdi></span>
+          <span>صيفت مالو عملن رسول الله ﷺ</span>
+        </h3>
+        <div class="dalil-box">
+          <p class="arabic-script" lang="ar" dir="rtl">
+            عَنْ أَبِي سَعِيدٍ الْخُدْرِيِّ رَضِيَ اللَّهُ عَنْهُ قَالَ: «كَانَ النَّبِيُّ ﷺ أَشَدَّ حَيَاءً مِنَ الْعَذْرَاءِ فِي خِدْرِهَا، فَإِذَا رَأَى شَيْئًا يَكْرَهُهُ عَرَفْنَاهُ فِي وَجْهِهِ».
+          </p>
+          <p class="dalil-translation">
+            <strong>مقصودڽ:</strong> درڤد أبو سعيد الخدري رضي الله عنه بركات: «رسول الله ﷺ اداله سأورڠ يڠ لبيه ڤمالو درڤد سأورڠ ݢاديس سونتي د دالم بيليق ڤيڠيتنڽ. اڤابيلا باݢيندا مليهت سسواتو يڠ تيدق دسوكاءي، كامي داڤت مڠتاهوءيڽ ملالوءي ريءيق واجه باݢيندا».
+          </p>
+          <span class="dalil-source">(حديث رواية البخاري دان مسلم)</span>
+        </div>
+
+        <div class="card-grid">
+          <article class="panel">
+            <span class="badge-emerald" style="width: fit-content;">چونتوه ١</span>
+            <h4>منجاݢ ڤراساءن اورڠ لاءين</h4>
+            <p>رسول الله ﷺ تيدق ممره، ممالوكن اتاو منچلا سچارا ترڠ-ترڠن جك تيدق مڽوكاءي سسواتو، سباليقڽ ريءيق واجه باݢيندا منونجوقكن كتياداءن رضا سچارا برحكمه.</p>
+          </article>
+          <article class="panel">
+            <span class="badge-emerald" style="width: fit-content;">چونتوه ٢</span>
+            <h4>تيدق مڠهينا ماكنن</h4>
+            <p>باݢيندا تيدق ڤرنه منچلا سبارڠ ماكنن؛ سكيراڽ باݢيندا برسليرا، باݢيندا ماكن، دان جك تيدق برسليرا، باݢيندا منيڠݢلكنڽ دڠن تنڠ دان برسوڤن.</p>
+          </article>
+          <article class="panel">
+            <span class="badge-emerald" style="width: fit-content;">چونتوه ٣</span>
+            <h4>سڠت منجاݢ عورة دان ڤندڠن</h4>
+            <p>رسول الله ﷺ امات مالو سكيراڽ عورة باݢيندا تردده، مالهن سنتياس منوندوقكن ڤندڠن سرتا ممليهارا كحرمتن ديري دالم ستيڤ ڤرݢاولن.</p>
+          </article>
+          <article class="panel">
+            <span class="badge-emerald" style="width: fit-content;">چونتوه ٤</span>
+            <h4>مالو كڤد الله دالم عبادة</h4>
+            <p>والاوڤون باݢيندا معصوم دان دأكوءي سباݢاي ككاسيه الله، باݢيندا تتڤ برعبادة دڠن برسوڠݢوه-سوڠݢوه كران مالو جك تيدق منجادي همبا يڠ برشكور.</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- 6.5.4 Perbandingan Sifat Malu yang Dituntut dan Dilarang -->
+      <div class="subtopic-block" id="topik-654">
+        <h3 class="subtopic-heading">
+          <span class="subtopic-code"><bdi dir="ltr">6.5.4</bdi></span>
+          <span>ڤربنديڠن صيفت مالو يڠ دتونتوت دان صيفت مالو يڠ دلارڠ</span>
+        </h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>اسڤيک</th>
+                <th><span class="badge-emerald">صيفت مالو يڠ دتونتوت (محمودة)</span></th>
+                <th><span class="badge-error">صيفت مالو يڠ دلارڠ (مذمومة)</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>مقصود</strong></td>
+                <td>صيفت مالو يڠ منڤتي تونتوتن شرع، اياءيت براس سݢن اونتوق ملاكوكن ڤركارا معصيت دان كجي.</td>
+                <td>صيفت مالو يڠ برچڠݢه دڠن شرع، اياءيت مالو يڠ مڠهالڠ سسأورڠ ملاكوكن كباءيقن دان تونتوتن اݢام.</td>
+              </tr>
+              <tr>
+                <td><strong>چونتوه دالم كهيدوڤن</strong></td>
+                <td>
+                  • مالو منيڠݢلكن صلاة فرض.<br>
+                  • مالو منددهكن عورة اتاو برڤاكاين تيدق سوڤن.<br>
+                  • مالو مڠومڤت، منيڤو، دان بركات كاسر.<br>
+                  • مالو ممينتا-مينتا تنڤا براوسها.
+                </td>
+                <td>
+                  • مالو برتاڽ ݢورو اتاو مڠهاضيري مجليس علمو.<br>
+                  • مالو منݢور كسالهن راكن (امر معروف نهي موڠكر).<br>
+                  • مالو مڠاكو كسيلڤن دان ممينتا معاف.<br>
+                  • مالو منجادي إمام اتاو ملاكوكن عبادة د خلايق.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>كسن ترهادڤ ديري</strong></td>
+                <td>منجادي ڤريساي درڤد دوسا، منيڠكتكن كقواتن ايمان، دان دكاسيهي الله سرتا ماءنسي.</td>
+                <td>مڽببكن كتيڠݢلن دالم علمو دان كباءيقن، سرتا ممبياركن كموڠكرن برلواسا.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 6.5.5 Hubungan Sifat Malu dengan Iman -->
+      <div class="subtopic-block" id="topik-655">
+        <h3 class="subtopic-heading">
+          <span class="subtopic-code"><bdi dir="ltr">6.5.5</bdi></span>
+          <span>هوبوڠن صيفت مالو دڠن ايمان</span>
+        </h3>
+        <div class="panel-featured">
+          <div class="shield-layout">
+            <div style="display: grid; gap: var(--space-md);">
+              <p>
+                صيفت مالو دان ايمان سباݢاي دوا ڤركارا يڠ تيدق داڤت دڤيسهكن. رسول الله ﷺ منجلسكن بهاوا اڤابيلا ترحاكيس ساله ساتو درڤداڽ، مك يڠ ساتو لاݢي اكن توروت ترحاكيس. كليك بوتڠ د باوه اونتوق مليهت باݢايمان تاهڤ مالو مڠاول ايمان سسأورڠ:
+              </p>
+              <div class="state-tabs" role="group" aria-label="ڤيليه تاهڤ صيفت مالو">
+                <button type="button" class="state-tab is-active" id="shield-btn-high" onclick="setShieldState('high')">١. مالو تيڠݢي (ڤريساي كوكوه)</button>
+                <button type="button" class="state-tab" id="shield-btn-mid" onclick="setShieldState('mid')">٢. مالو سدرهان (ڤرلو ڤمليهاراءن)</button>
+                <button type="button" class="state-tab" id="shield-btn-low" onclick="setShieldState('low')">٣. هيلڠ مالو (ايمان تردده)</button>
+              </div>
+              <div class="panel" id="shield-desc-box">
+                <h4 id="shield-title" style="color: var(--tertiary);">ڤريساي ايمان برفوڠسي دڠن سمڤورنا</h4>
+                <p id="shield-text">
+                  سسأورڠ يڠ تبل صيفت مالوڽ كڤد الله سبحانه وتعالى سنتياس مراساءي ديريڽ دأواسي (مراقبة). كاداءن اين منجادي ڤريساي كوكوه يڠ منولق اجقن معصيت سرتا منيڠكتكن كقواتن ايمان.
+                </p>
+              </div>
+            </div>
+
+            <div class="shield-visual">
+              <svg class="shield-svg" viewBox="0 0 220 240" aria-hidden="true">
+                <!-- Outer Aura -->
+                <circle id="svg-aura" cx="110" cy="118" r="96" fill="var(--tertiary-container)" stroke="var(--tertiary-border)" stroke-width="2" />
+                <!-- Shield Body -->
+                <path id="svg-shield-path" d="M110 26 L184 54 V116 C184 166 151 200 110 218 C69 200 36 166 36 116 V54 Z" fill="var(--tertiary)" stroke="var(--on-tertiary-container)" stroke-width="4" />
+                <!-- Inner Arch -->
+                <path id="svg-shield-inner" d="M110 46 L166 68 V116 C166 154 140 181 110 196 C80 181 54 154 54 116 V68 Z" fill="var(--surface-paper)" stroke="var(--secondary)" stroke-width="2" />
+                <!-- Core Heart/Iman Diamond -->
+                <polygon id="svg-iman-core" points="110,74 142,115 110,156 78,115" fill="var(--tertiary)" />
+                <text x="110" y="121" text-anchor="middle" fill="var(--on-primary)" font-family="Noto Sans Arabic, sans-serif" font-size="16" font-weight="700">ايمان</text>
+              </svg>
+              <span class="badge-emerald" id="shield-status-pill">مڠهالڠ معصيت ١٠٠٪</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6.5.6 Kepentingan Sifat Malu -->
+      <div class="subtopic-block" id="topik-656">
+        <h3 class="subtopic-heading">
+          <span class="subtopic-code"><bdi dir="ltr">6.5.6</bdi></span>
+          <span>كڤنتيڠن صيفت مالو دالم كهيدوڤن</span>
+        </h3>
+        <div class="card-grid">
+          <article class="arch-card">
+            <span class="arch-kicker">كڤنتيڠن ١</span>
+            <h4 class="arch-title">بنتيڠ درڤد معصيت</h4>
+            <p class="arch-caption">منجاءوهكن ديري درڤد ملاكوكن دوسا دان لارڠن الله كران ڤراساءن تاكوت سرتا سݢن كڤد-ڽ.</p>
+          </article>
+          <article class="arch-card">
+            <span class="arch-kicker">كڤنتيڠن ٢</span>
+            <h4 class="arch-title">منداڤت كريضاءن الله</h4>
+            <p class="arch-caption">سسأورڠ يڠ برصيفت مالو اكن دكاسيهي الله سبحانه وتعالى دان منداڤت ݢنجرن ڤهالا يڠ بسر.</p>
+          </article>
+          <article class="arch-card">
+            <span class="arch-kicker">كڤنتيڠن ٣</span>
+            <h4 class="arch-title">ممليهارا مرواه ديري</h4>
+            <p class="arch-caption">منجاݢ كحرمتن ديري، ايبو باڤ دان كلوارݢ درڤد ڤركارا يڠ ممالوكن اتاو منجاتوهكن نام باءيق.</p>
+          </article>
+          <article class="arch-card">
+            <span class="arch-kicker">كڤنتيڠن ٤</span>
+            <h4 class="arch-title">مشاركت برسوڤن دان هرموني</h4>
+            <p class="arch-caption">ملاهيركن كلوارݢ دان مشاركت يڠ براخلاق موليا، برسوڤن سنتون، سرتا ساليڠ مڠحرمتي.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 3: LANGKAH 2 (AKTIVITI PELAJAR & THINK-PAIR-SHARE) -->
+    <!-- ============================================================ -->
+    <section id="langkah-2" class="lesson-section">
+      <div class="section-header">
+        <span class="section-phase">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>بهاݢين ٣ • لڠكه ٢: اكتيۏيتي ڤلاجر</span>
+        </span>
+        <h2 class="section-title">تراڤكن صيفت مالو دالم كهيدوڤن سهارين</h2>
+        <p class="section-subtitle">
+          لڠكڤكن كدوا-دوا اكتيۏيتي بركوت دالم توليسن جاوي. اندا بوليه مڠݢوناكن ڤاڤن ككونچي جاوي بنتوان اتاو چادڠن فاسا د باوه.
+        </p>
+      </div>
+
+      <!-- Virtual Jawi Keyboard Toggle -->
+      <div class="panel-sand">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+          <div>
+            <strong>بنتوان ڤنوليسن جاوي:</strong> كليك سبارڠ كوتق توليسن كمودين ݢوناكن ڤاڤن ككونچي جاوي د سيني سكيراڽ ڤرلو.
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="toggle-kbd-btn" onclick="toggleJawiKeyboard()">
+            بوك ڤاڤن ككونچي جاوي
+          </button>
+        </div>
+        <div class="jawi-kbd-panel" id="jawi-kbd-panel" aria-label="ڤاڤن ككونچي جاوي">
+          <div style="font-size: var(--label-size); color: var(--on-surface-variant);">
+            كوتق اكتيف: <strong id="kbd-target-label">چونتوه د سكوله</strong>
+          </div>
+          <div class="jawi-kbd-grid" id="jawi-kbd-keys"></div>
+        </div>
+      </div>
+
+      <!-- Activity 1: Listing Examples of Prophet's Shyness in Student Life -->
+      <article class="panel">
+        <div class="kicker-row" style="justify-content: flex-start;">
+          <span class="badge-terracotta">اكتيۏيتي ١</span>
+          <span>مڽنارايكن چونتوه صيفت مالو رسول الله ﷺ دالم كهيدوڤن ڤلاجر</span>
+        </div>
+        <p>
+          برداسركن چونتوه عملن رسول الله ﷺ يڠ تله دڤلاجري، سنارايكن باݢايمان اندا بوليه مڠعملكن صيفت مالو ترسبوت دالم تيݢ سواسنا بركوت:
+        </p>
+
+        <div class="card-grid">
+          <div class="field-group">
+            <label class="field-label" for="act1-school">١. د سكوله / د كلس</label>
+            <textarea class="jawi-input" id="act1-school" onfocus="setActiveInput('act1-school', 'چونتوه د سكوله')" oninput="saveAct1()" placeholder="توليس چونتوه عملن اندا د سكوله دالم جاوي..."></textarea>
+            <div class="chip-row">
+              <button type="button" class="phrase-chip" onclick="appendPhrase('act1-school', 'مالو منيرو دالم اوجين دان ممليهارا كجوجورن.')">+ چادڠن ١</button>
+              <button type="button" class="phrase-chip" onclick="appendPhrase('act1-school', 'برسوڤن كتيك منݢور راكن يڠ بربوات سيلڤ.')">+ چادڠن ٢</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="act1-home">٢. د رومه برسام كلوارݢ</label>
+            <textarea class="jawi-input" id="act1-home" onfocus="setActiveInput('act1-home', 'چونتوه د رومه')" oninput="saveAct1()" placeholder="توليس چونتوه عملن اندا د رومه دالم جاوي..."></textarea>
+            <div class="chip-row">
+              <button type="button" class="phrase-chip" onclick="appendPhrase('act1-home', 'مالو منولق ارهن ايبو باڤ سرتا مڠحرمتي مريک.')">+ چادڠن ١</button>
+              <button type="button" class="phrase-chip" onclick="appendPhrase('act1-home', 'منجاݢ عورة دان باتسن د دالم رومه.')">+ چادڠن ٢</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="act1-media">٣. د ميديا سوسيال</label>
+            <textarea class="jawi-input" id="act1-media" onfocus="setActiveInput('act1-media', 'چونتوه د ميديا سوسيال')" oninput="saveAct1()" placeholder="توليس چونتوه عملن اندا د عالم ماي دالم جاوي..."></textarea>
+            <div class="chip-row">
+              <button type="button" class="phrase-chip" onclick="appendPhrase('act1-media', 'مالو بركوڠسي ݢمبر يڠ تيدق منوتوڤ عورة.')">+ چادڠن ١</button>
+              <button type="button" class="phrase-chip" onclick="appendPhrase('act1-media', 'منجاݢ كات-كات دان منجاءوهي كومن مڠومڤت.')">+ چادڠن ٢</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+          <span class="badge-emerald" id="act1-status">چاتتن ترسيمڤن سچارا اوتوماتيک</span>
+        </div>
+      </article>
+
+      <!-- Activity 2: Think-Pair-Share -->
+      <article class="panel-featured">
+        <div class="kicker-row" style="justify-content: flex-start;">
+          <span class="badge-emerald">اكتيۏيتي ٢</span>
+          <span>اكتيۏيتي فيكير – ڤاسڠ – كوڠسي</span>
+        </div>
+
+        <div class="panel">
+          <strong>سوءالن راڠسڠن (ستيمولوس):</strong>
+          <p>
+            «احمد مليهت راكن باءيقڽ ملاكوكن ڤربواتن مروسقكن هرتا بندا سكوله. احمد براس مالو اونتوق منݢور كران بيمبڠ راكنڽ ماره دان تيدق ماهو بركاوان لاݢي.»
+          </p>
+          <p style="color: var(--primary); font-weight: 700;">
+            تراڠكن ڤندڠن اندا تنتڠ سيكڤ احمد برڤندوكن كونسڤ مالو ڤريساي ايمان دان تيندقن ترباءيق يڠ ڤرلو دلاكوكن.
+          </p>
+        </div>
+
+        <!-- Timer for Think-Pair-Share -->
+        <div class="timer-box">
+          <div>
+            <strong>ڤمبيلاڠ ماس بربينچڠ (<bdi dir="ltr">2</bdi> مينيت)</strong>
+            <div style="font-size: var(--label-size); color: var(--on-surface-variant);">ݢوناكن ماس اين اونتوق برفيكير دان بربينچڠ دڠن راكن سڤاسڠن.</div>
+          </div>
+          <div style="display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+            <span class="timer-display" id="tps-timer-display"><bdi dir="ltr">02:00</bdi></span>
+            <button type="button" class="btn btn-primary btn-sm" id="tps-start-btn" onclick="toggleTpsTimer()">مولاكن</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="resetTpsTimer()">اولڠ</button>
+          </div>
+        </div>
+
+        <div class="card-grid">
+          <!-- Step 1: Think -->
+          <div class="panel">
+            <span class="badge-terracotta" style="width: fit-content;">١. فيكير (اينديۏيدو)</span>
+            <div class="field-group">
+              <label class="field-label" for="tps-think">ڤندڠن اول ساي:</label>
+              <textarea class="jawi-input" id="tps-think" onfocus="setActiveInput('tps-think', 'فيكير (اينديۏيدو)')" oninput="saveTps()" placeholder="توليسكن حاصيل ڤميكيرن اندا دالم توليسن جاوي..."></textarea>
+            </div>
+            <div class="chip-row">
+              <button type="button" class="phrase-chip" onclick="appendPhrase('tps-think', 'سيكڤ احمد ترماسوق دالم مالو يڠ دلارڠ كران مڠهالڠ امر معروف نهي موڠكر.')">+ فاسا بنتوان</button>
+            </div>
+          </div>
+
+          <!-- Step 2: Pair -->
+          <div class="panel">
+            <span class="badge-terracotta" style="width: fit-content;">٢. ڤاسڠ (برڤاسڠن)</span>
+            <div class="field-group">
+              <label class="field-label" for="tps-pair">چاتتن ڤربينچڠن برسام راكن:</label>
+              <textarea class="jawi-input" id="tps-pair" onfocus="setActiveInput('tps-pair', 'ڤاسڠ (برڤاسڠن)')" oninput="saveTps()" placeholder="بنديڠكن ايديا اندا دڠن راكن سڤاسڠن..."></textarea>
+            </div>
+            <div class="chip-row">
+              <button type="button" class="phrase-chip" onclick="appendPhrase('tps-pair', 'راكن سڤاسڠن مڽوكوڠ تيندقن منݢور سچارا برحكمه د تمڤت ترتوتوڤ.')">+ فاسا بنتوان</button>
+            </div>
+          </div>
+
+          <!-- Step 3: Share -->
+          <div class="panel">
+            <span class="badge-emerald" style="width: fit-content;">٣. كوڠسي (كوڠسي برسام)</span>
+            <div class="field-group">
+              <label class="field-label" for="tps-share">روموسن كوڠسين كلس:</label>
+              <textarea class="jawi-input" id="tps-share" onfocus="setActiveInput('tps-share', 'كوڠسي (كوڠسي برسام)')" oninput="saveTps()" placeholder="روموسكن تيندقن ترباءيق اونتوق دكوڠسيكن..."></textarea>
+            </div>
+            <div class="chip-row">
+              <button type="button" class="phrase-chip" onclick="appendPhrase('tps-share', 'اوجرن نصيحت دڠن لمبوت دان مليبتكن ݢورو سكيراڽ ڤرلو منونجوقكن ايمان دان مالو يڠ بنر.')">+ فاسا بنتوان</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 4: LANGKAH 3 (LATIHAN INTERAKTIF) -->
+    <!-- ============================================================ -->
+    <section id="langkah-3" class="lesson-section is-tinted">
+      <div class="section-header">
+        <span class="section-phase">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>بهاݢين ٤ • لڠكه ٣: لاتيهن اينتراكتيف</span>
+        </span>
+        <h2 class="section-title">اوجي كفهمن اندا</h2>
+        <p class="section-subtitle">
+          جواب سموا سوءالن انيكا ڤيليهن دان سوءالن كلاسيفيكاسي سيتواسي د باوه اونتوق منيلاي ڤڠواساءن اندا.
+        </p>
+      </div>
+
+      <!-- Score Summary Banner -->
+      <div class="score-banner">
+        <div>
+          <div style="font-weight: 700;">ڤنچاڤاين لاتيهن كسلوروهن</div>
+          <div id="quiz-mastery-text" style="font-size: var(--label-size);">جواب سوءالن د باوه اونتوق مليهت تاهڤ ڤڠواساءن.</div>
+        </div>
+        <div style="display: flex; align-items: center; gap: var(--space-md); flex-wrap: wrap;">
+          <span class="score-figure" id="quiz-total-score"><bdi dir="ltr">0 / 11</bdi></span>
+          <button type="button" class="btn btn-secondary btn-sm" id="reset-quiz-btn" onclick="resetQuiz(this)">اولڠ سمولا لاتيهن</button>
+        </div>
+      </div>
+
+      <!-- Part A: MCQ -->
+      <div class="subtopic-block">
+        <h3 class="subtopic-heading">
+          <span class="subtopic-code">بهاݢين أ</span>
+          <span>سوءالن انيكا ڤيليهن (<bdi dir="ltr">5</bdi> سوءالن)</span>
+        </h3>
+        <div id="mcq-container" style="display: grid; gap: var(--space-md);"></div>
+      </div>
+
+      <!-- Part B: Classification -->
+      <div class="subtopic-block">
+        <h3 class="subtopic-heading">
+          <span class="subtopic-code">بهاݢين ب</span>
+          <span>كلاسيفيكاسي سيتواسي: مالو دتونتوت اتاو مالو دلارڠ (<bdi dir="ltr">6</bdi> سيتواسي)</span>
+        </h3>
+        <div class="card-grid-2" id="classify-container"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 5: PENUTUP (REFLEKSI) -->
+    <!-- ============================================================ -->
+    <section id="penutup" class="lesson-section">
+      <div class="section-header">
+        <span class="section-phase">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <span>بهاݢين ٥ • ڤنوتوڤ دان ريفليكسي</span>
+        </span>
+        <h2 class="section-title">روموسن دان عزم ڤلاجر</h2>
+        <p class="section-subtitle">
+          صيفت مالو اداله ماهكوتا اخلاق سأورڠ مسلم. سيمق ڤنچاڤاين ديري اندا دان توليسكن ساتو عزم هارين.
+        </p>
+      </div>
+
+      <div class="panel-featured">
+        <h3 style="font-size: var(--subhead-size);">روموسن اوتام ڤلاجرن <bdi dir="ltr">24</bdi></h3>
+        <p>
+          مالو يڠ دتونتوت اوليه إسلام اياله مالو يڠ ممبنتوق ڤريساي كوكوه باݢي ايمان، سباݢايمان چونتوه رسول الله ﷺ يڠ لبيه ڤمالو درڤد ݢاديس سونتي د دالم بيليق ڤيڠيتنڽ. ڤلاجر هندقله منجاوهي مالو يڠ دلارڠ سڤرتي مالو برتاڽ علمو اتاو مالو منݢور كموڠكرن، دان سنتياس مڠهياسي ديري دڠن صيفت مالو يڠ ممليهارا مرواه دان كريضاءن الله.
+        </p>
+      </div>
+
+      <div class="card-grid-2">
+        <!-- Self-assessment checklist -->
+        <article class="panel">
+          <h3>سناراي سيمق ريفليكسي ديري</h3>
+          <p style="font-size: var(--label-size); color: var(--on-surface-variant);">تنداكن (✓) ڤد ڤركارا يڠ تله اندا كواساءي:</p>
+          <div class="check-list" id="reflection-checklist">
+            <label class="check-item">
+              <input type="checkbox" id="chk-1" onchange="saveChecklist()">
+              <span>ساي داڤت مڽاتاكن مقصود صيفت مالو دري سݢي بهاس دان اصطلاح (<bdi dir="ltr">6.5.1</bdi>).</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="chk-2" onchange="saveChecklist()">
+              <span>ساي ممهمي دليل نقلي مالو سبهاݢين درڤد ايمان (<bdi dir="ltr">6.5.2</bdi>).</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="chk-3" onchange="saveChecklist()">
+              <span>ساي داڤت منچونتوهي صيفت مالو رسول الله ﷺ دالم كهيدوڤن (<bdi dir="ltr">6.5.3</bdi>).</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="chk-4" onchange="saveChecklist()">
+              <span>ساي داڤت ممبيذاكن انتارا مالو يڠ دتونتوت دڠن مالو يڠ دلارڠ (<bdi dir="ltr">6.5.4</bdi>).</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="chk-5" onchange="saveChecklist()">
+              <span>ساي يقين هوبوڠن صيفت مالو دان ايمان سرتا كڤنتيڠنڽ (<bdi dir="ltr">6.5.5 – 6.5.6</bdi>).</span>
+            </label>
+          </div>
+        </article>
+
+        <!-- Reflection Journal -->
+        <article class="panel">
+          <h3>چاتتن ريفليكسي دان عزم ڤلاجر</h3>
+          <div class="field-group">
+            <label class="field-label" for="reflection-note">اڤاكه ساتو عملن صيفت مالو يڠ ساي برعزم لاكوكن مولاءي هاري اين؟</label>
+            <textarea class="jawi-input" id="reflection-note" onfocus="setActiveInput('reflection-note', 'چاتتن ريفليكسي ديري')" oninput="saveReflectionNote()" placeholder="توليسكن عزم ديري اندا دالم توليسن جاوي..."></textarea>
+          </div>
+          <div class="chip-row">
+            <button type="button" class="phrase-chip" onclick="appendPhrase('reflection-note', 'ساي برعزم اونتوق لبيه مالو كڤد الله دڠن منجاݢ صلاة دان عورة دڠن سمڤورنا.')">+ عزم ١</button>
+            <button type="button" class="phrase-chip" onclick="appendPhrase('reflection-note', 'ساي تيدق اكن مالو برتاڽ ݢورو سكيراڽ كورڠ فهم دالم ڤلاجرن.')">+ عزم ٢</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-sm);">
+            <button type="button" class="btn btn-primary" onclick="downloadReport()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>موات تورون لاڤورن ريفليكسي</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="reset-all-btn" onclick="resetAllProgress(this)">
+              تتڤكن سمولا سموا پروݢريس
+            </button>
+          </div>
+          <div class="feedback-box is-emerald" id="export-status" aria-live="polite"></div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="module-footer">
+      <div class="ornament-rule" aria-hidden="true">◆ اخلاق موليا ڤريساي اومة ◆</div>
+      <p>مودول ڤمبلاجرن ديجيتل بيدڠ اخلاق اسلاميه • ڤلاجرن <bdi dir="ltr">24</bdi>: مالو ڤريساي ايمان (<bdi dir="ltr">6.5.1 – 6.5.6</bdi>) • برڤندوكن موديل اسيور.</p>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    // ================================================================
+    // DATA DEFINITIONS (Backtick template literals for safety)
+    // ================================================================
+    const INDUKSI_FEEDBACK = {
+      a: {
+        1: {
+          tone: `is-emerald`,
+          text: `<strong>تڤت سكالي!</strong> اينيله چونتوه صيفت <strong>مالو يڠ دتونتوت</strong>. كمالوان كڤد الله يڠ مها مليهت منجادي ڤريساي يڠ منچݢه كيت درڤد برتولق انسور دڠن كتيڤوان.`
+        },
+        2: {
+          tone: `is-terracotta`,
+          text: `<strong>كورڠ تڤت.</strong> مالو منولق اجقن معصيت اتاو كتيڤوان برارتي سيكڤ مالو تيدق دلتقكن ڤد تمڤتڽ. ماري كيت ڤلاجري باݢايمان مالو سبنر مليندوڠي ايمان.`
+        }
+      },
+      b: {
+        1: {
+          tone: `is-terracotta`,
+          text: `<strong>تيدق سسواي.</strong> مالو برتاڽ اونتوق منچاري علمو دݢولوڠكن سباݢاي <strong>مالو يڠ دلارڠ</strong> كران اي مڠهالڠ كيت درڤد كباءيقن دان كفهمن.`
+        },
+        2: {
+          tone: `is-emerald`,
+          text: `<strong>باݢوس!</strong> برسيهكن هاتي درڤد سݢن يڠ تيدق برتمڤت. اسلام مڠݢالقكن كيت براني برتاڽ دان منونتوت علمو دڠن ادب.`
+        }
+      }
+    };
+
+    const SHIELD_STATES = {
+      high: {
+        title: `ڤريساي ايمان برفوڠسي دڠن سمڤورنا`,
+        text: `سسأورڠ يڠ تبل صيفت مالوڽ كڤد الله سبحانه وتعالى سنتياس مراساءي ديريڽ دأواسي (مراقبة). كاداءن اين منجادي ڤريساي كوكوه يڠ منولق اجقن معصيت سرتا منيڠكتكن كقواتن ايمان.`,
+        pill: `مڠهالڠ معصيت ١٠٠٪`,
+        pillClass: `badge-emerald`,
+        shieldFill: `var(--tertiary)`,
+        shieldStroke: `var(--on-tertiary-container)`,
+        auraFill: `var(--tertiary-container)`,
+        auraStroke: `var(--tertiary-border)`,
+        coreFill: `var(--tertiary)`
+      },
+      mid: {
+        title: `ايمان ڤرلو دكوكوهكن دڠن علمو دان مجاهده`,
+        text: `اڤابيلا صيفت مالو مولاءي بركورڠن اتاو ترحاكيس اوليه ڤڠاروه ڤرسكيترن، ايمان منجادي لماه. ڤلاجر ڤرلو سݢرا ممڤرباءيقي ڤرݢاولن دان مڠحاضيري مجليس علمو.`,
+        pill: `ڤريساي رنتن دأوجي`,
+        pillClass: `badge-terracotta`,
+        shieldFill: `var(--secondary)`,
+        shieldStroke: `var(--on-primary-container)`,
+        auraFill: `var(--warning-container)`,
+        auraStroke: `var(--secondary-border)`,
+        coreFill: `var(--secondary)`
+      },
+      low: {
+        title: `هيلڠ مالو، ترحاكيسله بنتيڠ ايمان`,
+        text: `سبدا رسول الله ﷺ: «جك اڠكاو تيدق مالو، بواتله اڤ يڠ اڠكاو كهندقي». كتياداءن صيفت مالو مڽببكن ماءنسي براني ملاكوكن دوسا ترڠ-ترڠن دان هيلڠ راس تاكوت كڤد الله.`,
+        pill: `ايمان دالم بهاي`,
+        pillClass: `badge-error`,
+        shieldFill: `var(--error)`,
+        shieldStroke: `var(--on-error-container)`,
+        auraFill: `var(--error-container)`,
+        auraStroke: `var(--error)`,
+        coreFill: `var(--error)`
+      }
+    };
+
+    const MCQ_DATA = [
+      {
+        id: `q1`,
+        question: `١. اڤاكه مقصود صيفت مالو دري سݢي اصطلاح شرع؟`,
+        options: [
+          `ڤراساءن تاكوت اونتوق برچاكڤ د هادڤن اورڠ راماي`,
+          `براس عيب اتاو تيدق سليسا ملاكوكن ڤركارا كجي كران تاكوت كموركاءن الله`,
+          `منديمکن ديري اڤابيلا تيدق ممهمي سسواتو ڤلاجرن`,
+          `منولق سموا ڤرݢاولن سوسيال دالم مشاركت`
+        ],
+        answer: 1,
+        explanation: `دري سݢي اصطلاح، مالو اياله براس عيب اتاو ڤراساءن تيدق سليسا اونتوق ملاكوكن سسواتو يڠ كجي كران تاكوت اكن كموركاءن الله سبحانه وتعالى دان چلاءن ماءنسي.`
+      },
+      {
+        id: `q2`,
+        question: `٢. حديث أبو هريرة رضي الله عنه مڽاتاكن صيفت مالو مروڤاكن...`,
+        options: [
+          `تندا كلمهن سسأورڠ`,
+          `عادت كبياساءن اورڠ عرب`,
+          `سبهاݢين اتاو ساتو چابڠ درڤد ايمان`,
+          `سنة يڠ هاروس دتيڠݢلكن ڤد زمان موديئن`
+        ],
+        answer: 2,
+        explanation: `نبي ﷺ برسبدا: «وَالْحَيَاءُ شُعْبَةٌ مِنَ الْإِيمَانِ» يڠ برمقصود دان صيفت مالو ايت اداله سبهاݢين درڤد ايمان.`
+      },
+      {
+        id: `q3`,
+        question: `٣. دالم حديث أبو سعيد الخدري رضي الله عنه، كمالوان رسول الله ﷺ دأومڤاماكن سڤرتي...`,
+        options: [
+          `ݢاديس سونتي د دالم بيليق ڤيڠيتنڽ`,
+          `سأورڠ ڤيمڤين يڠ ݢارڠ`,
+          `موسافر يڠ سنديرين`,
+          `بنتڠ يڠ تيڠݢي`
+        ],
+        answer: 0,
+        explanation: `صحابت مڠݢمبركن بهاوا رسول الله ﷺ لبيه ڤمالو درڤد ݢاديس سونتي د دالم بيليق ڤيڠيتنڽ، دان جك تيدق مڽوكاءي سسواتو اكن ترضاهير ڤد ريءيق واجه باݢيندا.`
+      },
+      {
+        id: `q4`,
+        question: `٤. مانكه بركوت مروڤاكن هوبوڠن يڠ بنر انتارا صيفت مالو دان ايمان؟`,
+        options: [
+          `سمكين تيڠݢي مالو كڤد الله، سمكين رنده ايمان`,
+          `مالو دان ايمان تيدق ممڤوڽاءي كاءيتن انتارا ساتو سام لاءين`,
+          `مالو يڠ بنر منجادي ڤريساي يڠ ممليهارا دان مڠوكوهكن ايمان`,
+          `ايمان هاڽ برݢنتوڠ كڤد علمو تنڤا صيفت مالو`
+        ],
+        answer: 2,
+        explanation: `صيفت مالو اداله ڤريساي ايمان؛ سمكين كوات صيفت مالو سسأورڠ ترهادڤ الله، سمكين كوكوه ايمانڽ درڤد تردورڠ كڤد معصيت.`
+      },
+      {
+        id: `q5`,
+        question: `٥. انتارا كڤنتيڠن صيفت مالو دالم كهيدوڤن مشاركت اياله...`,
+        options: [
+          `مڽببكن اورڠ راماي تاكوت بربينچڠ`,
+          `ملاهيركن مشاركت يڠ براخلاق موليا، برسوڤن دان هرموني`,
+          `مڠورڠكن سمڠت برسايڠ دالم ڤنديديقن`,
+          `مڠهاڤوسكن نيلاي كبرانين مڽاتاكن كبنرن`
+        ],
+        answer: 1,
+        explanation: `صيفت مالو يڠ دتونتوت منجاݢ مرواه، منچݢه كجاهتن، سرتا ممبنتوق مشاركت يڠ برسوڤن سنتون دان هرموني.`
+      }
+    ];
+
+    const CLASSIFY_DATA = [
+      {
+        id: `c1`,
+        text: `مالو منيرو دالم ڤڤريقساءن كران تاكوت كڤد الله.`,
+        answer: `dituntut`,
+        reason: `اين مالو يڠ دتونتوت كران منچݢه ڤربواتن خيانت دان منيڤو.`
+      },
+      {
+        id: `c2`,
+        text: `مالو برتاڽ ݢورو تنتڠ سوبتوڤيك يڠ تيدق دفهمي.`,
+        answer: `dilarang`,
+        reason: `اين مالو يڠ دلارڠ كران مڠهالڠ ديري منداڤت علمو يڠ بنر.`
+      },
+      {
+        id: `c3`,
+        text: `مالو منوتوڤ عورة د هادڤن راكن-راكن كران بيمبڠ دسيندير.`,
+        answer: `dilarang`,
+        reason: `مالو ملاكوكن كواجيڤن شرع سڤرتي منوتوڤ عورة اداله دلارڠ.`
+      },
+      {
+        id: `c4`,
+        text: `مالو بركات كاسر اتاو مڠيجيك راكن د دالم كلس.`,
+        answer: `dituntut`,
+        reason: `منجاݢ لسان درڤد ڤركاتاءن كجي مروڤاكن مالو يڠ دتونتوت.`
+      },
+      {
+        id: `c5`,
+        text: `مالو مڠاكو كسيلڤن دان ممينتا معاف كڤد ايبو باڤ.`,
+        answer: `dilarang`,
+        reason: `مالو مڠاكو كسالهن ديري مڠهالڠ كيت منجادي مسلم يڠ برتڠݢوڠجواب.`
+      },
+      {
+        id: `c6`,
+        text: `مالو مموات ناءيق هنترن نݢاتيف د ميديا سوسيال.`,
+        answer: `dituntut`,
+        reason: `ممليهارا ادب د عالم ماي تاهڤڽ سام سڤرتي منجاݢ مرواه ديري.`
+      }
+    ];
+
+    const JAWI_LETTERS = [
+      `ا`, `ب`, `ت`, `ث`, `ج`, `چ`, `ح`, `خ`, `د`, `ذ`, `ر`, `ز`,
+      `س`, `ش`, `ص`, `ض`, `ط`, `ظ`, `ع`, `غ`, `ڠ`, `ف`, `ڤ`, `ق`,
+      `ک`, `ݢ`, `ل`, `م`, `ن`, `و`, `ۏ`, `ه`, `ء`, `ي`, `ڽ`, `ة`, `ى`, `،`, `.`
+    ];
+
+    // ================================================================
+    // APPLICATION STATE
+    // ================================================================
+    let appState = {
+      largeText: false,
+      induksi: { a: null, b: null },
+      shieldState: `high`,
+      act1: { school: ``, home: ``, media: `` },
+      tps: { think: ``, pair: ``, share: `` },
+      mcq: {},
+      classify: {},
+      checklist: { chk1: false, chk2: false, chk3: false, chk4: false, chk5: false },
+      reflectionNote: ``
+    };
+
+    let activeTextareaId = `act1-school`;
+    let tpsSecondsLeft = 120;
+    let tpsIntervalId = null;
+
+    // ================================================================
+    // PERSISTENCE HELPERS (notebookAppApi)
+    // ================================================================
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Ignore persistence errors silently in standalone mode
+      }
+    }
+
+    function restoreState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      appState.largeText = Boolean(saved.largeText);
+      if (saved.induksi) appState.induksi = Object.assign({ a: null, b: null }, saved.induksi);
+      if (saved.shieldState && SHIELD_STATES[saved.shieldState]) appState.shieldState = saved.shieldState;
+      if (saved.act1) appState.act1 = Object.assign({ school: ``, home: ``, media: `` }, saved.act1);
+      if (saved.tps) appState.tps = Object.assign({ think: ``, pair: ``, share: `` }, saved.tps);
+      if (saved.mcq) appState.mcq = Object.assign({}, saved.mcq);
+      if (saved.classify) appState.classify = Object.assign({}, saved.classify);
+      if (saved.checklist) appState.checklist = Object.assign({ chk1: false, chk2: false, chk3: false, chk4: false, chk5: false }, saved.checklist);
+      if (typeof saved.reflectionNote === `string`) appState.reflectionNote = saved.reflectionNote;
+    }
+
+    // ================================================================
+    // RENDER & INTERACTION HANDLERS (Hoisted function declarations)
+    // ================================================================
+    function toggleTextSize() {
+      appState.largeText = !appState.largeText;
+      applyTextSize();
+      persistState();
+    }
+
+    function applyTextSize() {
+      const btn = document.getElementById(`font-toggle-btn`);
+      if (appState.largeText) {
+        document.documentElement.classList.add(`text-large`);
+        if (btn) btn.querySelector(`span`).textContent = `كمباليكن ساءيز سدرهان`;
+      } else {
+        document.documentElement.classList.remove(`text-large`);
+        if (btn) btn.querySelector(`span`).textContent = `بسرکن توليسن جاوي`;
+      }
+    }
+
+    function chooseInduksi(cardKey, optionNum) {
+      appState.induksi[cardKey] = optionNum;
+      renderInduksi();
+      updateProgress();
+      persistState();
+    }
+
+    function renderInduksi() {
+      [`a`, `b`].forEach((key) => {
+        const chosen = appState.induksi[key];
+        const btn1 = document.getElementById(`induksi-${key}-1`);
+        const btn2 = document.getElementById(`induksi-${key}-2`);
+        const fb = document.getElementById(`induksi-fb-${key}`);
+        if (btn1) btn1.classList.toggle(`is-selected`, chosen === 1);
+        if (btn2) btn2.classList.toggle(`is-selected`, chosen === 2);
+        if (fb) {
+          if (chosen && INDUKSI_FEEDBACK[key][chosen]) {
+            const info = INDUKSI_FEEDBACK[key][chosen];
+            fb.className = `feedback-box is-visible ${info.tone}`;
+            fb.innerHTML = info.text;
+          } else {
+            fb.className = `feedback-box`;
+            fb.innerHTML = ``;
+          }
+        }
+      });
+    }
+
+    function setShieldState(mode) {
+      if (!SHIELD_STATES[mode]) return;
+      appState.shieldState = mode;
+      renderShield();
+      persistState();
+    }
+
+    function renderShield() {
+      const cfg = SHIELD_STATES[appState.shieldState] || SHIELD_STATES.high;
+      [`high`, `mid`, `low`].forEach((m) => {
+        const btn = document.getElementById(`shield-btn-${m}`);
+        if (btn) btn.classList.toggle(`is-active`, appState.shieldState === m);
+      });
+
+      const titleEl = document.getElementById(`shield-title`);
+      const textEl = document.getElementById(`shield-text`);
+      const pillEl = document.getElementById(`shield-status-pill`);
+      const shieldPath = document.getElementById(`svg-shield-path`);
+      const aura = document.getElementById(`svg-aura`);
+      const core = document.getElementById(`svg-iman-core`);
+
+      if (titleEl) {
+        titleEl.textContent = cfg.title;
+        titleEl.style.color = cfg.shieldFill;
+      }
+      if (textEl) textEl.textContent = cfg.text;
+      if (pillEl) {
+        pillEl.textContent = cfg.pill;
+        pillEl.className = cfg.pillClass;
+      }
+      if (shieldPath) {
+        shieldPath.setAttribute(`fill`, cfg.shieldFill);
+        shieldPath.setAttribute(`stroke`, cfg.shieldStroke);
+      }
+      if (aura) {
+        aura.setAttribute(`fill`, cfg.auraFill);
+        aura.setAttribute(`stroke`, cfg.auraStroke);
+      }
+      if (core) {
+        core.setAttribute(`fill`, cfg.coreFill);
+      }
+    }
+
+    // Virtual Jawi Keyboard
+    function buildJawiKeyboard() {
+      const container = document.getElementById(`jawi-kbd-keys`);
+      if (!container) return;
+      let html = ``;
+      JAWI_LETTERS.forEach((ch) => {
+        html += `<button type="button" class="kbd-key" onclick="insertJawiChar('${ch}')">${ch}</button>`;
+      });
+      html += `<button type="button" class="kbd-key is-special" onclick="insertJawiChar(' ')">راڠݢڠ</button>`;
+      html += `<button type="button" class="kbd-key is-special" onclick="backspaceJawiChar()">ڤادم</button>`;
+      container.innerHTML = html;
+    }
+
+    function toggleJawiKeyboard() {
+      const panel = document.getElementById(`jawi-kbd-panel`);
+      const btn = document.getElementById(`toggle-kbd-btn`);
+      if (!panel) return;
+      const isOpen = panel.classList.toggle(`is-open`);
+      if (btn) {
+        btn.textContent = isOpen ? `توتوڤ ڤاڤن ككونچي جاوي` : `بوك ڤاڤن ككونچي جاوي`;
+      }
+    }
+
+    function setActiveInput(id, label) {
+      activeTextareaId = id;
+      const lbl = document.getElementById(`kbd-target-label`);
+      if (lbl) lbl.textContent = label;
+    }
+
+    function insertJawiChar(ch) {
+      const el = document.getElementById(activeTextareaId);
+      if (!el) return;
+      const start = typeof el.selectionStart === `number` ? el.selectionStart : el.value.length;
+      const end = typeof el.selectionEnd === `number` ? el.selectionEnd : el.value.length;
+      el.value = el.value.slice(0, start) + ch + el.value.slice(end);
+      el.focus();
+      const pos = start + ch.length;
+      if (typeof el.setSelectionRange === `function`) el.setSelectionRange(pos, pos);
+      syncTextInputsToState();
+    }
+
+    function backspaceJawiChar() {
+      const el = document.getElementById(activeTextareaId);
+      if (!el) return;
+      const start = typeof el.selectionStart === `number` ? el.selectionStart : el.value.length;
+      const end = typeof el.selectionEnd === `number` ? el.selectionEnd : el.value.length;
+      if (start === 0 && end === 0) return;
+      if (start !== end) {
+        el.value = el.value.slice(0, start) + el.value.slice(end);
+        el.setSelectionRange(start, start);
+      } else {
+        el.value = el.value.slice(0, start - 1) + el.value.slice(start);
+        el.setSelectionRange(start - 1, start - 1);
+      }
+      el.focus();
+      syncTextInputsToState();
+    }
+
+    function appendPhrase(targetId, phrase) {
+      const el = document.getElementById(targetId);
+      if (!el) return;
+      const trimmed = el.value.trim();
+      el.value = trimmed ? `${trimmed}\n${phrase}` : phrase;
+      syncTextInputsToState();
+    }
+
+    function syncTextInputsToState() {
+      saveAct1();
+      saveTps();
+      saveReflectionNote();
+    }
+
+    function saveAct1() {
+      const s = document.getElementById(`act1-school`);
+      const h = document.getElementById(`act1-home`);
+      const m = document.getElementById(`act1-media`);
+      appState.act1.school = s ? s.value : ``;
+      appState.act1.home = h ? h.value : ``;
+      appState.act1.media = m ? m.value : ``;
+      updateProgress();
+      persistState();
+    }
+
+    function saveTps() {
+      const t = document.getElementById(`tps-think`);
+      const p = document.getElementById(`tps-pair`);
+      const s = document.getElementById(`tps-share`);
+      appState.tps.think = t ? t.value : ``;
+      appState.tps.pair = p ? p.value : ``;
+      appState.tps.share = s ? s.value : ``;
+      updateProgress();
+      persistState();
+    }
+
+    function saveReflectionNote() {
+      const r = document.getElementById(`reflection-note`);
+      appState.reflectionNote = r ? r.value : ``;
+      updateProgress();
+      persistState();
+    }
+
+    function restoreTextInputs() {
+      const map = [
+        [`act1-school`, appState.act1.school],
+        [`act1-home`, appState.act1.home],
+        [`act1-media`, appState.act1.media],
+        [`tps-think`, appState.tps.think],
+        [`tps-pair`, appState.tps.pair],
+        [`tps-share`, appState.tps.share],
+        [`reflection-note`, appState.reflectionNote]
+      ];
+      map.forEach(([id, val]) => {
+        const el = document.getElementById(id);
+        if (el) el.value = val || ``;
+      });
+    }
+
+    // Think-Pair-Share Timer
+    function updateTimerDisplay() {
+      const disp = document.getElementById(`tps-timer-display`);
+      if (!disp) return;
+      const mins = String(Math.floor(tpsSecondsLeft / 60)).padStart(2, `0`);
+      const secs = String(tpsSecondsLeft % 60).padStart(2, `0`);
+      disp.innerHTML = `<bdi dir="ltr">${mins}:${secs}</bdi>`;
+    }
+
+    function toggleTpsTimer() {
+      const btn = document.getElementById(`tps-start-btn`);
+      if (tpsIntervalId !== null) {
+        clearInterval(tpsIntervalId);
+        tpsIntervalId = null;
+        if (btn) btn.textContent = `سمبوڠ`;
+        return;
+      }
+      if (tpsSecondsLeft <= 0) tpsSecondsLeft = 120;
+      if (btn) btn.textContent = `برهنتي سمنتارا`;
+      tpsIntervalId = setInterval(() => {
+        if (tpsSecondsLeft > 0) {
+          tpsSecondsLeft -= 1;
+          updateTimerDisplay();
+        } else {
+          clearInterval(tpsIntervalId);
+          tpsIntervalId = null;
+          if (btn) btn.textContent = `ماس تامت!`;
+        }
+      }, 1000);
+    }
+
+    function resetTpsTimer() {
+      if (tpsIntervalId !== null) {
+        clearInterval(tpsIntervalId);
+        tpsIntervalId = null;
+      }
+      tpsSecondsLeft = 120;
+      updateTimerDisplay();
+      const btn = document.getElementById(`tps-start-btn`);
+      if (btn) btn.textContent = `مولاكن`;
+    }
+
+    // Quiz Part A: MCQ
+    function renderMcq() {
+      const container = document.getElementById(`mcq-container`);
+      if (!container) return;
+      let html = ``;
+      MCQ_DATA.forEach((item, qIdx) => {
+        const chosen = appState.mcq[item.id];
+        const hasAnswered = typeof chosen === `number`;
+        html += `<article class="panel">`;
+        html += `<p style="font-weight: 700;">${item.question}</p>`;
+        html += `<div class="choice-row">`;
+        item.options.forEach((opt, oIdx) => {
+          let cls = `choice-btn`;
+          if (hasAnswered) {
+            if (oIdx === item.answer) cls += ` is-correct`;
+            else if (oIdx === chosen) cls += ` is-wrong`;
+          }
+          html += `<button type="button" class="${cls}" onclick="answerMcq('${item.id}', ${oIdx})">${opt}</button>`;
+        });
+        html += `</div>`;
+        if (hasAnswered) {
+          const isRight = chosen === item.answer;
+          const fbCls = isRight ? `is-emerald` : `is-error`;
+          const prefix = isRight ? `تهنيئه، جواڤن تڤت!` : `كورڠ تڤت.`;
+          html += `<div class="feedback-box is-visible ${fbCls}"><strong>${prefix}</strong> ${item.explanation}</div>`;
+        }
+        html += `</article>`;
+      });
+      container.innerHTML = html;
+    }
+
+    function answerMcq(qId, optIdx) {
+      appState.mcq[qId] = optIdx;
+      renderMcq();
+      renderQuizScore();
+      updateProgress();
+      persistState();
+    }
+
+    // Quiz Part B: Classification
+    function renderClassify() {
+      const container = document.getElementById(`classify-container`);
+      if (!container) return;
+      let html = ``;
+      CLASSIFY_DATA.forEach((item, idx) => {
+        const chosen = appState.classify[item.id];
+        const hasAnswered = typeof chosen === `string`;
+        html += `<article class="panel">`;
+        html += `<div class="kicker-row" style="justify-content: flex-start;"><span class="badge-terracotta">سيتواسي <bdi dir="ltr">${idx + 1}</bdi></span></div>`;
+        html += `<p style="font-weight: 600;">${item.text}</p>`;
+        html += `<div class="choice-row">`;
+
+        let cls1 = `choice-btn`;
+        let cls2 = `choice-btn`;
+        if (hasAnswered) {
+          if (item.answer === `dituntut`) cls1 += ` is-correct`;
+          else if (chosen === `dituntut`) cls1 += ` is-wrong`;
+
+          if (item.answer === `dilarang`) cls2 += ` is-correct`;
+          else if (chosen === `dilarang`) cls2 += ` is-wrong`;
+        }
+
+        html += `<button type="button" class="${cls1}" onclick="answerClassify('${item.id}', 'dituntut')">مالو يڠ دتونتوت</button>`;
+        html += `<button type="button" class="${cls2}" onclick="answerClassify('${item.id}', 'dilarang')">مالو يڠ دلارڠ</button>`;
+        html += `</div>`;
+
+        if (hasAnswered) {
+          const isRight = chosen === item.answer;
+          const fbCls = isRight ? `is-emerald` : `is-error`;
+          const prefix = isRight ? `بتول!` : `ساله.`;
+          html += `<div class="feedback-box is-visible ${fbCls}"><strong>${prefix}</strong> ${item.reason}</div>`;
+        }
+        html += `</article>`;
+      });
+      container.innerHTML = html;
+    }
+
+    function answerClassify(cId, val) {
+      appState.classify[cId] = val;
+      renderClassify();
+      renderQuizScore();
+      updateProgress();
+      persistState();
+    }
+
+    function computeQuizStats() {
+      let correct = 0;
+      let answered = 0;
+      MCQ_DATA.forEach((q) => {
+        if (typeof appState.mcq[q.id] === `number`) {
+          answered += 1;
+          if (appState.mcq[q.id] === q.answer) correct += 1;
+        }
+      });
+      CLASSIFY_DATA.forEach((c) => {
+        if (typeof appState.classify[c.id] === `string`) {
+          answered += 1;
+          if (appState.classify[c.id] === c.answer) correct += 1;
+        }
+      });
+      return { correct, answered, total: MCQ_DATA.length + CLASSIFY_DATA.length };
+    }
+
+    function renderQuizScore() {
+      const stats = computeQuizStats();
+      const scoreEl = document.getElementById(`quiz-total-score`);
+      const textEl = document.getElementById(`quiz-mastery-text`);
+      if (scoreEl) scoreEl.innerHTML = `<bdi dir="ltr">${stats.correct} / ${stats.total}</bdi>`;
+      if (textEl) {
+        if (stats.answered === 0) {
+          textEl.textContent = `جواب سوءالن د باوه اونتوق مليهت تاهڤ ڤڠواساءن.`;
+        } else if (stats.answered < stats.total) {
+          textEl.textContent = `اندا تله منجواب ${stats.answered} درڤد ${stats.total} سوءالن.`;
+        } else if (stats.correct >= 9) {
+          textEl.textContent = `ممتاز! اندا مڠواساءي تاجوق مالو ڤريساي ايمان دڠن چمرلڠ.`;
+        } else if (stats.correct >= 6) {
+          textEl.textContent = `جيد! تروسكن اولڠ كاجي سوبتوڤيك يڠ بلوم تڤت.`;
+        } else {
+          textEl.textContent = `ڤرلو اولڠ كاجي سمولا لڠكه ١ دان چوبا لاݢي.`;
+        }
+      }
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `كليك سكالي لاݢي اونتوق اولڠ`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `اولڠ سمولا لاتيهن`;
+          }
+        }, 4000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `اولڠ سمولا لاتيهن`;
+      }
+      appState.mcq = {};
+      appState.classify = {};
+      renderMcq();
+      renderClassify();
+      renderQuizScore();
+      updateProgress();
+      persistState();
+    }
+
+    // Checklist
+    function saveChecklist() {
+      for (let i = 1; i <= 5; i += 1) {
+        const el = document.getElementById(`chk-${i}`);
+        if (el) appState.checklist[`chk${i}`] = el.checked;
+      }
+      updateProgress();
+      persistState();
+    }
+
+    function restoreChecklist() {
+      for (let i = 1; i <= 5; i += 1) {
+        const el = document.getElementById(`chk-${i}`);
+        if (el) el.checked = Boolean(appState.checklist[`chk${i}`]);
+      }
+    }
+
+    // Overall Progress Calculation
+    function updateProgress() {
+      let score = 0;
+      const totalPoints = 6;
+      if (appState.induksi.a !== null && appState.induksi.b !== null) score += 1;
+      if (appState.act1.school.trim() || appState.act1.home.trim() || appState.act1.media.trim()) score += 1;
+      if (appState.tps.think.trim() || appState.tps.share.trim()) score += 1;
+      const qStats = computeQuizStats();
+      if (qStats.answered >= 5) score += 1;
+      if (qStats.answered === qStats.total) score += 1;
+      const anyChecked = Object.values(appState.checklist).some(Boolean);
+      if (anyChecked || appState.reflectionNote.trim()) score += 1;
+
+      const pct = Math.round((score / totalPoints) * 100);
+      const fill = document.getElementById(`progress-fill`);
+      const lbl = document.getElementById(`progress-label`);
+      const barRole = document.getElementById(`progress-bar-role`);
+      if (fill) fill.style.width = `${pct}%`;
+      if (lbl) lbl.innerHTML = `<bdi dir="ltr">${pct}%</bdi> سلساي`;
+      if (barRole) barRole.setAttribute(`aria-valuenow`, String(pct));
+    }
+
+    // Export Report
+    function downloadReport() {
+      const qStats = computeQuizStats();
+      const lines = [
+        `لاڤورن ڤمبلاجرن ديجيتل — ڤلاجرن 24: مالو ڤريساي ايمان`,
+        `====================================================`,
+        ``,
+        `١. مركه لاتيهن اينتراكتيف: ${qStats.correct} / ${qStats.total}`,
+        ``,
+        `٢. چونتوه عملن صيفت مالو دالم كهيدوڤن ڤلاجر:`,
+        `- د سكوله: ${appState.act1.school || `(تياد چاتتن)`}`,
+        `- د رومه: ${appState.act1.home || `(تياد چاتتن)`}`,
+        `- د ميديا سوسيال: ${appState.act1.media || `(تياد چاتتن)`}`,
+        ``,
+        `٣. اكتيۏيتي فيكير – ڤاسڠ – كوڠسي:`,
+        `- فيكير: ${appState.tps.think || `(تياد چاتتن)`}`,
+        `- ڤاسڠ: ${appState.tps.pair || `(تياد چاتتن)`}`,
+        `- كوڠسي: ${appState.tps.share || `(تياد چاتتن)`}`,
+        ``,
+        `٤. ريفليكسي دان عزم ديري:`,
+        `${appState.reflectionNote || `(تياد چاتتن)`}`
+      ];
+      const content = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `laporan-malu-perisai-iman-jawi.txt`
+        });
+      } else {
+        const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `laporan-malu-perisai-iman-jawi.txt`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      const statusBox = document.getElementById(`export-status`);
+      if (statusBox) {
+        statusBox.className = `feedback-box is-visible is-emerald`;
+        statusBox.textContent = `لاڤورن ريفليكسي دالم توليسن جاوي برجاي دموات تورون.`;
+      }
+    }
+
+    function resetAllProgress(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `كليك سكالي لاݢي اونتوق ڤادم سموا`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `تتڤكن سمولا سموا پروݢريس`;
+          }
+        }, 4000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `تتڤكن سمولا سموا پروݢريس`;
+      }
+      appState = {
+        largeText: appState.largeText,
+        induksi: { a: null, b: null },
+        shieldState: `high`,
+        act1: { school: ``, home: ``, media: `` },
+        tps: { think: ``, pair: ``, share: `` },
+        mcq: {},
+        classify: {},
+        checklist: { chk1: false, chk2: false, chk3: false, chk4: false, chk5: false },
+        reflectionNote: ``
+      };
+      renderAll();
+      persistState();
+      const statusBox = document.getElementById(`export-status`);
+      if (statusBox) {
+        statusBox.className = `feedback-box is-visible is-terracotta`;
+        statusBox.textContent = `سموا چاتتن دان جواڤن تله دتتڤكن سمولا.`;
+      }
+    }
+
+    function renderAll() {
+      applyTextSize();
+      renderInduksi();
+      renderShield();
+      restoreTextInputs();
+      renderMcq();
+      renderClassify();
+      renderQuizScore();
+      restoreChecklist();
+      updateTimerDisplay();
+      updateProgress();
+    }
+
+    // ================================================================
+    // INITIALIZATION
+    // ================================================================
+    async function initApp() {
+      buildJawiKeyboard();
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) restoreState(saved);
+        }
+      } catch (e) {
+        // Proceed with default state
+      } finally {
+        renderAll();
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
